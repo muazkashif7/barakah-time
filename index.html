@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barakah Time</title>
+<meta name="theme-color" content="#0f4c45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Barakah Time">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#11211e;--mute:#566a65;--card:#f1f6f4;--line:#d6e3df;--teal:#0f4c45;--teal2:#0f4c45;--mint:#cfeee3;--coral:#ff7a59;--coralink:#b93d1f}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1b19;--ink:#e6efec;--mute:#9db2ac;--card:#13292a;--line:#24403b;--teal2:#5cc2ad;--mint:#1d4a42;--coralink:#ff9a80}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal2)}
+button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px;padding:8px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+button.pri{background:var(--coral);border-color:var(--coral);color:#1b0b05;font-weight:700}
+button.ghost{background:transparent}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+h1,h2,h3{line-height:1.1;margin:0}
+.ar{font-family:Amiri,serif;font-size:1.35em;line-height:1.9;direction:rtl;text-align:right}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--teal);color:#eaf6f2;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+header .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header h1{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:#b9dcd2;max-width:60ch}
+nav{display:flex;gap:6px;overflow-x:auto;margin-top:14px}
+nav a{flex:none;color:#d9efe8;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;font-weight:600}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding-block:22px 48px}
+section[data-view]{display:none}section[data-view].on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.pause{background:var(--teal);color:#eaf6f2;border:0;display:grid;gap:14px}
+.pause a{color:#9ff0dc}
+.pause .ring{display:grid;place-items:center}
+.pause svg{width:min(240px,62vw);height:auto}
+.pause .q{background:#0b3a35;border-radius:16px;padding:16px}
+.pause .q p{margin:.2em 0}
+.pause .src{color:#a9d4c8;font-size:14px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.choices button{background:#165c53;border-color:#2b7a6f;color:#fff;text-align:left;font-weight:600}
+.choices button small{display:block;font-weight:400;color:#bfe3d9}
+.pause button.ghost{color:#d9efe8;border-color:#2b7a6f}
+.big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.habit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.habit:first-of-type{border-top:0}
+.habit h3{font-size:17px}
+.streak{font-weight:800;color:var(--coralink);white-space:nowrap}
+.salah{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.salah button{flex:1 1 60px;padding:8px 6px;font-weight:600}
+.salah button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--teal2);border-color:var(--teal2);color:var(--bg)}
+.step{display:flex;align-items:center;gap:6px;grid-column:1/-1}
+.step button{width:44px;padding:0;font-size:22px;font-weight:700}
+.step output{min-width:5ch;text-align:center;font-weight:800;font-size:20px}
+.why{grid-column:1/-1;font-size:14px;color:var(--mute);margin:0}
+.goal{border-top:1px solid var(--line);padding:14px 0}
+.goal:first-child{border-top:0}
+.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.steps li{display:flex;gap:10px;align-items:center}
+.steps li.done span{text-decoration:line-through;color:var(--mute)}
+.steps li.next{background:var(--mint);border-radius:12px;padding:4px 8px}
+.steps input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--coral);flex:none}
+.steps span{flex:1}
+.x{border:0;background:none;color:var(--mute);min-height:44px;width:44px;padding:0;font-size:20px}
+.tpl{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border-radius:999px;padding:8px 14px}
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center}
+.bar i{display:block;height:22px;border-radius:6px;background:var(--coral);min-width:2px}
+.bar b{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi .big{font-size:36px}
+.dots{display:grid;grid-template-columns:6.5em repeat(7,minmax(0,1fr));gap:6px;align-items:center;font-size:14px}
+.dot{height:26px;border-radius:7px;background:var(--line)}
+.dot.y{background:var(--teal2)}
+.dot.h{background:var(--mint)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}
+.src-list{display:grid;gap:14px}
+.src-list article{border-top:1px solid var(--line);padding-top:12px}
+.note{font-size:14px;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;max-width:92vw}
+.dhikr{display:grid;gap:8px}
+.dhikr button{background:#165c53;color:#fff;border-color:#2b7a6f;font-size:18px;padding:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]||{}).textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Barakah Time</h1>
+    <p>Two blessings many people lose: health and free time. Pause, then spend five minutes on something that stays with you.</p>
+   </div>
+  </div>
+  <nav aria-label="Sections">
+   <a href="#today">Today</a><a href="#plan">Small wins</a><a href="#week">This week</a><a href="#backup">Backup</a><a href="#sources">Sources</a>
+  </nav>
+ </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+<section data-view="today">
+ <div class="grid">
+  <div class="card pause" id="pause" aria-live="polite"></div>
+  <div class="card">
+   <div class="row sp"><h2 style="font-size:24px">Today's habits</h2><span class="mute small" id="today-date"></span></div>
+   <div id="habits"></div>
+   <details style="margin-top:8px"><summary class="small">Change daily targets</summary>
+    <div class="row" style="margin-top:10px">
+     <label class="small">Qur'an pages<input id="t-quran" type="number" min="1" max="60" inputmode="numeric"></label>
+     <label class="small">Movement minutes<input id="t-move" type="number" min="5" max="180" step="5" inputmode="numeric"></label>
+     <label class="small">Sleep hours<input id="t-sleep" type="number" min="5" max="10" step="0.5" inputmode="decimal"></label>
+    </div>
+   </details>
+  </div>
+ </div>
+ <div class="card" style="margin-top:20px">
+  <div class="row sp"><h2 style="font-size:22px">Your next small win</h2><a href="#plan">Open planner</a></div>
+  <div id="nextwin" style="margin-top:8px"></div>
+ </div>
+ <p class="note" id="savenote"></p>
+</section>
+
+<section data-view="plan">
+ <div class="grid">
+  <div class="card">
+   <h2 style="font-size:24px">Break one goal into tiny steps</h2>
+   <p class="mute">Laziness wins when the next step feels big. Write steps that take under five minutes, then just do the highlighted one.</p>
+   <form id="goal-form" class="row" style="margin-top:8px">
+    <input id="goal-title" placeholder="A beneficial goal, e.g. memorise Surat al-Mulk" aria-label="Goal" style="flex:1 1 240px">
+    <button class="pri" type="submit">Add goal</button>
+   </form>
+   <p class="small mute" style="margin:14px 0 6px">Or start from one of these:</p>
+   <div class="tpl" id="tpls"></div>
+  </div>
+  <div class="card">
+   <p class="small mute" style="margin:0">From the Prophet ﷺ</p>
+   <p style="font-size:19px;font-weight:600;margin:.3em 0">"The most beloved deed to Allah is the most regular and constant even if it were little."</p>
+   <p class="small mute"><a href="https://sunnah.com/bukhari:6464">Sahih al-Bukhari 6464</a></p>
+   <p class="small mute" style="margin:16px 0 0">Narrated by Anas, the Prophet ﷺ used to say:</p>
+   <p class="ar" style="margin:.2em 0">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ</p>
+   <p style="margin:0">"O Allah! I seek refuge with You from worry and grief, from incapacity and laziness…"</p>
+   <p class="small mute"><a href="https://sunnah.com/bukhari:6369">Sahih al-Bukhari 6369</a></p>
+  </div>
+ </div>
+ <div class="card" style="margin-top:20px"><div id="goals"></div></div>
+</section>
+
+<section data-view="week">
+ <h2 style="font-size:clamp(28px,4vw,40px)" id="week-title">This week</h2>
+ <p class="mute" id="week-sub"></p>
+ <div class="kpis" id="kpis" style="margin-top:14px"></div>
+ <div class="grid" style="margin-top:20px">
+  <div class="card"><h3 style="font-size:19px">Minutes taken back from distraction</h3><p class="small mute">Each bar is a day. Five minutes for every pause you turned into something better.</p><div class="bars" id="bars"></div></div>
+  <div class="card"><h3 style="font-size:19px">Habits kept</h3><p class="small mute">Filled squares are days you met the target.</p><div class="dots" id="dots"></div></div>
+ </div>
+ <div class="card" style="margin-top:20px">
+  <h3 style="font-size:19px">Reflect for a minute</h3>
+  <p class="ar" style="margin:.4em 0">وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ</p>
+  <p>"By time, indeed, mankind is in loss, except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience." <span class="small mute"><a href="https://quran.com/103">Qur'an 103:1–3</a>, Sahih International</span></p>
+  <p class="mute">Where did most of your free time go this week? What is one small step you will plant in its place next week?</p>
+ </div>
+</section>
+
+<section data-view="partners"><div class="card"><h2 style="font-size:24px">Accountability partners</h2><p class="mute">Coming in a later version. This version keeps everything on your phone only.</p></div><div id="board" hidden></div><div id="partner-status" hidden></div><input type="checkbox" id="share" hidden></section>
+<section data-view="backup">
+ <div class="grid">
+  <div class="card">
+   <h2 style="font-size:24px">Your data stays on this phone</h2>
+   <p class="mute">Nothing is sent anywhere. That also means deleting the app or clearing Safari's website data erases it, so copy a backup now and then and keep it in Notes.</p>
+   <div class="row"><button class="pri" id="bk-copy" type="button">Copy backup</button></div>
+   <textarea id="bk-text" rows="5" style="width:100%;margin-top:12px;font:14px/1.4 monospace;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px" aria-label="Backup text" placeholder="Your backup appears here, or paste one to restore"></textarea>
+   <div class="row" style="margin-top:10px"><button id="bk-restore" type="button">Restore from pasted backup</button></div>
+  </div>
+  <div class="card">
+   <h2 style="font-size:22px">Put it on your home screen</h2>
+   <p>In Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen like an app and works without internet after the first visit.</p>
+   <p class="mute">Best spot: exactly where your most distracting app used to sit.</p>
+  </div>
+ </div>
+</section>
+
+<section data-view="sources">
+ <h2 style="font-size:clamp(28px,4vw,40px)">Sources</h2>
+ <p class="mute" style="max-width:70ch">Every text in this app comes from the Qur'an or from hadith collections with an authentic grading. English hadith wording follows the translations on sunnah.com and hadeethenc.com; Qur'an wording is Sahih International. Please check with a trusted scholar if anything here reads wrongly.</p>
+ <div class="src-list" id="srcs" style="margin-top:14px"></div>
+</section>
+
+</div></main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+const R=[
+ {id:'b6412',kind:'h',ar:'نِعْمَتَانِ مَغْبُونٌ فِيهِمَا كَثِيرٌ مِنَ النَّاسِ، الصِّحَّةُ وَالْفَرَاغُ',en:'There are two blessings that many people are deceived into losing: health and free time.',by:'The Prophet ﷺ said',ref:'Sahih al-Bukhari 6412',url:'https://sunnah.com/bukhari:6412'},
+ {id:'hakim',kind:'h',en:'Take benefit of five before five: your youth before your old age, your good health before your sickness, your wealth before your poverty, your free time before your preoccupation, and your life before your death.',by:'The Prophet ﷺ said',ref:'al-Hakim, al-Mustadrak 4/306, graded sahih by al-Hakim and al-Dhahabi',url:'https://hadithanswers.com/value-five-before-five-things-occur/'},
+ {id:'b6464',kind:'h',en:'The most beloved deed to Allah is the most regular and constant even if it were little.',by:'The Prophet ﷺ said',ref:'Sahih al-Bukhari 6464',url:'https://sunnah.com/bukhari:6464'},
+ {id:'b6369',kind:'h',ar:'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ',en:'O Allah! I seek refuge with You from worry and grief, from incapacity and laziness…',by:'The Prophet ﷺ used to say',ref:'Sahih al-Bukhari 6369',url:'https://sunnah.com/bukhari:6369'},
+ {id:'m2664',kind:'h',en:'A strong believer is better and is more lovable to Allah than a weak believer, and there is good in everyone, but cherish that which gives you benefit, and seek help from Allah and do not lose heart.',by:'The Prophet ﷺ said',ref:'Sahih Muslim 2664',url:'https://sunnah.com/muslim:2664'},
+ {id:'q103',kind:'q',ar:'وَالْعَصْرِ ۝ إِنَّ الْإِنسَانَ لَفِي خُسْرٍ ۝ إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ',en:'By time, indeed, mankind is in loss, except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience.',by:'Allah says',ref:"Qur'an 103:1–3",url:'https://quran.com/103'},
+ {id:'q94',kind:'q',ar:'فَإِذَا فَرَغْتَ فَانصَبْ ۝ وَإِلَىٰ رَبِّكَ فَارْغَب',en:'So when you have finished [your duties], then stand up [for worship]. And to your Lord direct [your] longing.',by:'Allah says',ref:"Qur'an 94:7–8",url:'https://quran.com/94/7-8'},
+ {id:'q13',kind:'q',ar:'أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ',en:'Unquestionably, by the remembrance of Allah hearts are assured.',by:'Allah says',ref:"Qur'an 13:28",url:'https://quran.com/13/28'},
+ {id:'b6406',kind:'h',en:'There are two expressions which are very easy for the tongue to say, but they are very heavy in the balance and are very dear to the Beneficent: Subhan Allah al-ʿAzim and Subhan Allah wa bihamdihi.',by:'The Prophet ﷺ said',ref:'Sahih al-Bukhari 6406',url:'https://sunnah.com/bukhari:6406'},
+ {id:'t2910',kind:'h',en:'Whoever recites a letter from the Book of Allah will be credited with a good deed, and a good deed gets a ten-fold reward. I do not say that Alif-Lam-Mim is one letter; rather Alif is a letter, Lam is a letter and Mim is a letter.',by:'The Prophet ﷺ said',ref:"Jami' at-Tirmidhi 2910, graded hasan",url:'https://hadeethenc.com/en/browse/hadith/6275'},
+ {id:'b527',kind:'h',en:'Asked which deed is dearest to Allah, he said: "To offer the prayers at their early stated fixed times."',by:'Narrated by ʿAbdullah ibn Masʿud, the Prophet ﷺ',ref:'Sahih al-Bukhari 527',url:'https://sunnah.com/bukhari:527'},
+ {id:'b5199',kind:'h',en:'Your body has a right over you, your eyes have a right over you and your wife has a right over you.',by:'The Prophet ﷺ said',ref:'Sahih al-Bukhari 5199',url:'https://sunnah.com/bukhari:5199'}
+];
+const RB=Object.fromEntries(R.map(r=>[r.id,r]));
+const PAUSE_POOL=['b6412','hakim','b6464','b6369','m2664','q103','q94','q13'];
+const SALAH=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+const PICKS={
+ quran:{label:"Read Qur'an",sub:'Two pages, slowly',ref:'t2910'},
+ dhikr:{label:'Dhikr',sub:'Two light words, heavy on the scale',ref:'b6406'},
+ walk:{label:'Walk',sub:'Stand up and move for five minutes',ref:'b5199'},
+ step:{label:'My next step',sub:'From your small-wins planner',ref:'b6464'}
+};
+const TPLS=[
+ {t:"Finish reading the whole Qur'an",s:["Put a mushaf where you sit after Fajr","Read one page after Fajr today","Read two pages after Fajr for three days","Read two pages after Fajr and after Isha","Mark where you stopped with a bookmark"]},
+ {t:'Memorise Surat al-Mulk',s:['Listen to Surat al-Mulk once','Memorise ayat 1–3','Recite 1–3 from memory, then add 4–5','Recite 1–5 in your sunnah prayers today','Add two more ayat']},
+ {t:'Walk every day',s:['Put your shoes by the door','Walk five minutes after Asr','Walk ten minutes on three days this week','Invite a friend or family member for one walk']},
+ {t:'Sleep earlier to wake for Fajr',s:['Charge your phone outside the bedroom tonight','Be in bed fifteen minutes earlier than usual','Make wudu and say the sleep adhkar','Set one alarm for Fajr across the room']}
+];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const back=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const uid6=()=>Math.random().toString(36).slice(2,10);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+
+let st={settings:{quran:2,move:20,sleep:7,share:false},days:{},goals:{}};
+let mode='local',db=null,user=null,me=null,meRef=null;
+let board=[];
+try{const s=JSON.parse(localStorage.getItem('barakah:v1')||'null');if(s){st.settings={...st.settings,...(s.settings||{})};st.days=s.days||{};st.goals=s.goals||{}}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('barakah:v1',JSON.stringify(st))}catch(e){}};
+
+const blankDay=()=>({salah:{},quran:0,move:0,sleep:0,pauses:[]});
+const day=k=>st.days[k]||(st.days[k]=blankDay());
+
+/* writes: one at a time per document, coalesced */
+const W={},T={};
+function queue(ref,data){const p=ref.path;const w=W[p]||(W[p]={busy:false,next:undefined});w.next=data;if(!w.busy)pump(ref,w)}
+async function pump(ref,w){w.busy=true;while(w.next!==undefined){const d=w.next;w.next=undefined;try{if(d===null)await ref.delete();else await ref.set(d)}catch(e){if(e&&e.code==='invalid_argument'){$('#savenote').textContent='This view can only read. Ask the owner for Contributor access to save your own tracker.'}else toast('Could not save just now. Your change is kept on screen.')}}w.busy=false}
+function later(key,fn,ms){clearTimeout(T[key]);T[key]=setTimeout(fn,ms==null?500:ms)}
+
+function saveDay(k){if(mode==='db')later('d'+k,()=>queue(meRef.collection('days').doc(k),JSON.parse(JSON.stringify(st.days[k]))));else saveLocal();later('board',publish,1500)}
+function saveGoal(id){if(mode==='db'){const g=st.goals[id];queue(meRef.collection('goals').doc(id),g?JSON.parse(JSON.stringify(g)):null)}else saveLocal()}
+function saveSettings(){if(mode==='db')later('set',()=>queue(meRef,{...st.settings}));else saveLocal();later('board',publish,800)}
+
+/* habits */
+const met={
+ salah:d=>SALAH.every(s=>d.salah&&d.salah[s]),
+ quran:d=>(d.quran||0)>=st.settings.quran,
+ move:d=>(d.move||0)>=st.settings.move,
+ sleep:d=>(d.sleep||0)>=st.settings.sleep
+};
+function streak(h){let n=0,i=met[h](st.days[today()]||blankDay())?0:1;for(;i<400;i++){const d=st.days[dkey(back(i))];if(d&&met[h](d))n++;else break}return n}
+const reclaimed=d=>(d.pauses||[]).filter(p=>p.pick!=='went').reduce((a,p)=>a+(p.min||0),0);
+
+function renderHabits(){
+ const k=today(),d=day(k),s=st.settings;
+ $('#today-date').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
+ const sx=n=>n===1?'1 day':n+' days';
+ $('#habits').innerHTML=`
+ <div class="habit"><h3>Salah on time</h3><span class="streak">${sx(streak('salah'))}</span>
+  <div class="salah">${SALAH.map(p=>`<button data-salah="${p}" aria-pressed="${!!(d.salah&&d.salah[p])}">${p}</button>`).join('')}</div>
+  <p class="why">"To offer the prayers at their early stated fixed times." <a href="${RB.b527.url}">Bukhari 527</a></p></div>
+ <div class="habit"><h3>Qur'an pages</h3><span class="streak">${sx(streak('quran'))}</span>
+  <div class="step"><button data-inc="quran" data-by="-1" aria-label="One page less">−</button><output>${d.quran||0}</output><button data-inc="quran" data-by="1" aria-label="One page more">+</button><span class="mute small">target ${s.quran}</span></div>
+  <p class="why">Each letter is a good deed, multiplied ten times. <a href="${RB.t2910.url}">Tirmidhi 2910</a></p></div>
+ <div class="habit"><h3>Movement</h3><span class="streak">${sx(streak('move'))}</span>
+  <div class="step"><button data-inc="move" data-by="-5" aria-label="Five minutes less">−</button><output>${d.move||0}</output><button data-inc="move" data-by="5" aria-label="Five minutes more">+</button><span class="mute small">minutes, target ${s.move}</span></div>
+  <p class="why">"Your body has a right over you." <a href="${RB.b5199.url}">Bukhari 5199</a></p></div>
+ <div class="habit"><h3>Sleep last night</h3><span class="streak">${sx(streak('sleep'))}</span>
+  <div class="step"><button data-inc="sleep" data-by="-0.5" aria-label="Half an hour less">−</button><output>${d.sleep||0}</output><button data-inc="sleep" data-by="0.5" aria-label="Half an hour more">+</button><span class="mute small">hours, target ${s.sleep}</span></div></div>`;
+ for(const [id,key] of [['#t-quran','quran'],['#t-move','move'],['#t-sleep','sleep']]){const el=$(id);if(document.activeElement!==el)el.value=s[key]}
+}
+
+/* pause flow */
+let P={stage:'idle',r:null,pick:null,end:0,start:0,count:0,timer:null};
+const RING=2*Math.PI*96;
+function ring(frac,inner){return `<div class="ring"><svg viewBox="0 0 240 240" role="img" aria-label="Timer">
+ <circle cx="120" cy="120" r="96" fill="#0b3a35" stroke="#1d6b60" stroke-width="14"/>
+ <circle cx="120" cy="120" r="96" fill="none" stroke="#ff7a59" stroke-width="14" stroke-linecap="round" stroke-dasharray="${RING}" stroke-dashoffset="${RING*(1-frac)}" transform="rotate(-90 120 120)"/>
+ <g transform="translate(120 112)">
+  <path d="M-34 -52 H34 M-34 52 H34" stroke="#cfeee3" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-28 -48 C-28 -14 -6 -8 -6 0 C-6 8 -28 14 -28 48 H28 C28 14 6 8 6 0 C6 -8 28 -14 28 -48 Z" fill="#14564e" stroke="#cfeee3" stroke-width="4"/>
+  <path d="M-20 -40 H20 C18 -22 4 -14 0 -4 C-4 -14 -18 -22 -20 -40 Z" fill="#f4d9a8" opacity="${(1-frac).toFixed(2)}"/>
+  <path d="M-22 46 C-18 ${46-40*frac} -4 ${40-34*frac} 0 ${38-34*frac} C4 ${40-34*frac} 18 ${46-40*frac} 22 46 Z" fill="#f4d9a8"/>
+ </g>
+ <text x="120" y="208" text-anchor="middle" fill="#eaf6f2" font-family="Manrope,sans-serif" font-size="22" font-weight="800">${inner}</text></svg></div>`}
+function quote(r){return `<div class="q">${r.ar?`<p class="ar" lang="ar">${r.ar}</p>`:''}<p style="font-size:18px;font-weight:600">${r.by}: "${r.en}"</p><p class="src"><a href="${r.url}">${r.ref}</a></p></div>`}
+function nextStep(){const gs=Object.entries(st.goals).filter(([,g])=>!g.archived).sort((a,b)=>(a[1].created||0)-(b[1].created||0));for(const [id,g] of gs){const s=(g.steps||[]).find(x=>!x.done);if(s)return{gid:id,g,s}}return null}
+function renderPause(){
+ const el=$('#pause');
+ if(P.stage==='idle'){
+  const d=st.days[today()]||blankDay(),n=(d.pauses||[]).length,m=reclaimed(d);
+  el.innerHTML=`${ring(m?Math.min(1,m/30):0,m?m+' min today':'Ready')}
+  <div><h2 style="font-size:clamp(26px,3.4vw,34px)">About to open a distracting app?</h2>
+  <p style="margin:.4em 0 0;color:#cfe9e1">Tap pause first. You'll read one reminder, then choose five minutes that stay with you.</p></div>
+  <div class="row"><button class="pri" data-act="start" style="flex:1 1 200px;font-size:18px">Pause before I scroll</button></div>
+  <p class="src" style="margin:0">${n?`${n} pause${n>1?'s':''} today`:'No pauses yet today'}. Tip: put this page on your home screen right where the distracting app used to sit.</p>`;
+ }else if(P.stage==='reflect'){
+  el.innerHTML=`<p class="src" style="margin:0">Take one breath and read slowly.</p>${quote(P.r)}
+  <h3 style="font-size:20px">Spend the next five minutes on…</h3>
+  <div class="choices">${Object.entries(PICKS).map(([k,p])=>`<button data-pick="${k}">${p.label}<small>${p.sub}</small></button>`).join('')}</div>
+  <div class="row"><button class="ghost" data-act="went" style="flex:1">I need the app for something specific</button><button class="ghost" data-act="cancel">Close</button></div>`;
+ }else if(P.stage==='run'){
+  const left=Math.max(0,P.end-Date.now()),frac=1-left/300000,mm=Math.floor(left/60000),ss=Math.floor(left/1000)%60;
+  const p=PICKS[P.pick],r=RB[p.ref];let body='';
+  if(P.pick==='dhikr')body=`<div class="dhikr"><button data-act="tap">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ ، سُبْحَانَ اللَّهِ الْعَظِيمِ<br><small>Tap each time you say it · ${P.count}</small></button></div>`;
+  else if(P.pick==='quran')body=`<p style="margin:0">Open your mushaf, or <a href="https://quran.com">quran.com</a>, and read two pages. Log them in your habits when you finish.</p>`;
+  else if(P.pick==='walk')body=`<p style="margin:0">Stand up, step outside or walk around your home. Say SubhanAllah as you go.</p>`;
+  else {const n=nextStep();body=n?`<p style="margin:0">Your next step for <b>${esc(n.g.title)}</b>:</p><p style="font-size:20px;font-weight:700;margin:.2em 0">${esc(n.s.t)}</p><button data-act="stepdone" class="ghost">Mark this step done</button>`:`<p style="margin:0">You have no planned steps yet. Pick one small thing you've delayed, and do only its first five minutes. Then add it in Small wins.</p>`}
+  el.innerHTML=`${ring(frac,pad(mm)+':'+pad(ss))}<h2 style="font-size:28px">${p.label}</h2>${body}
+  <p class="src" style="margin:0">${r.by}: "${esc(r.en)}" <a href="${r.url}">${r.ref}</a></p>
+  <div class="row"><button class="pri" data-act="finish" style="flex:1">I'm done</button><button class="ghost" data-act="cancel">Stop without saving</button></div>`;
+ }else if(P.stage==='done'){
+  el.innerHTML=`${ring(1,'+'+P.min+' min')}<h2 style="font-size:28px">Alhamdulillah, time well spent.</h2>
+  ${quote(RB.b6464)}
+  <button class="pri" data-act="reset">Back to today</button>`;
+ }else if(P.stage==='went'){
+  el.innerHTML=`${ring(0,'Intention')}<h2 style="font-size:26px">Go with a purpose</h2>
+  <p style="margin:0;color:#cfe9e1">Decide what you need from the app before you open it, do that, and close it. This pause is still counted, honestly, in your weekly review.</p>
+  <button class="pri" data-act="reset">OK</button>`;
+ }
+}
+function tick(){if(P.stage!=='run')return;if(Date.now()>=P.end){finish();return}renderPause()}
+function logPause(pick,min,extra){const k=today(),d=day(k);d.pauses=(d.pauses||[]).slice(-60);d.pauses.push({t:Date.now(),pick,min,...extra});saveDay(k)}
+function finish(){clearInterval(P.timer);const min=Math.max(1,Math.round((Date.now()-P.start)/60000));logPause(P.pick,min,P.pick==='dhikr'?{count:P.count}:{});P.min=min;P.stage='done';renderAll()}
+
+/* planner */
+function renderPlan(){
+ $('#tpls').innerHTML=TPLS.map((t,i)=>`<button class="chip" data-tpl="${i}">${esc(t.t)}</button>`).join('');
+ const gs=Object.entries(st.goals).filter(([,g])=>!g.archived).sort((a,b)=>(a[1].created||0)-(b[1].created||0));
+ const box=$('#goals');
+ const focused=document.activeElement&&box.contains(document.activeElement)?document.activeElement.id:null;
+ box.innerHTML=gs.length?gs.map(([id,g])=>{const steps=g.steps||[],done=steps.filter(s=>s.done).length,ni=steps.findIndex(s=>!s.done);
+  return `<div class="goal"><div class="row sp"><h3 style="font-size:20px">${esc(g.title)}</h3><span class="mute small">${done} of ${steps.length} steps</span></div>
+  <ul class="steps">${steps.map((s,i)=>`<li class="${s.done?'done':''} ${i===ni?'next':''}"><input type="checkbox" id="c-${id}-${s.id}" data-g="${id}" data-s="${s.id}" ${s.done?'checked':''}><label for="c-${id}-${s.id}" style="flex:1"><span>${esc(s.t)}</span></label>${i===ni?'<span class="small" style="flex:none;font-weight:700">Next</span>':''}<button class="x" data-del-step="${s.id}" data-g="${id}" aria-label="Remove step">×</button></li>`).join('')}</ul>
+  <form class="row" data-add="${id}" style="margin-top:10px"><input id="add-${id}" placeholder="Add a step that takes under five minutes" aria-label="New step" style="flex:1 1 220px"><button type="submit">Add step</button><button type="button" class="ghost" data-archive="${id}">Remove goal</button></form></div>`}).join('')
+  :`<p class="mute" style="margin:0">No goals yet. Add one above, or start from a suggestion.</p>`;
+ if(focused&&document.getElementById(focused))document.getElementById(focused).focus();
+ const n=nextStep();
+ $('#nextwin').innerHTML=n?`<div class="row sp"><div><p class="small mute" style="margin:0">${esc(n.g.title)}</p><p style="font-size:20px;font-weight:700;margin:.1em 0">${esc(n.s.t)}</p></div><div class="row"><button data-quickdone="${n.gid}|${n.s.id}">Done</button><button class="pri" data-act="startstep">Do it now for five minutes</button></div></div>`
+  :`<p class="mute" style="margin:0">Add a beneficial goal in <a href="#plan">Small wins</a> and its next tiny step will show here.</p>`;
+}
+function addGoal(title,steps){const id='g'+uid6();st.goals[id]={title,created:Date.now(),steps:(steps||[]).map(t=>({id:uid6(),t,done:false}))};saveGoal(id);renderAll();toast('Goal added');}
+let undo=null;
+function toggleStep(gid,sid,val){const g=st.goals[gid];if(!g)return;const s=g.steps.find(x=>x.id===sid);if(!s)return;s.done=val;s.doneAt=val?Date.now():null;saveGoal(gid);renderAll();if(val)toast('Small win. Keep going.')}
+
+/* week */
+function summary(){
+ let mins=0,pages=0,salah=0,went=0,turned=0;
+ for(let i=0;i<7;i++){const d=st.days[dkey(back(i))];if(!d)continue;mins+=reclaimed(d);pages+=d.quran||0;salah+=SALAH.filter(s=>d.salah&&d.salah[s]).length;for(const p of d.pauses||[]){if(p.pick==='went')went++;else turned++}}
+ return{mins,pages,salah,went,turned,streaks:{salah:streak('salah'),quran:streak('quran'),move:streak('move'),sleep:streak('sleep')}};
+}
+function renderWeek(){
+ const s=summary(),days=[...Array(7)].map((_,i)=>back(6-i));
+ let sl=0,sn=0;for(const d of days){const x=st.days[dkey(d)];if(x&&x.sleep){sl+=x.sleep;sn++}}
+ $('#week-title').textContent=s.mins?`You took back ${s.mins} minutes this week`:'Your week starts with one pause';
+ $('#week-sub').textContent=`The last seven days, ${days[0].toLocaleDateString(undefined,{day:'numeric',month:'short'})} to today.`;
+ $('#kpis').innerHTML=[
+  ['Pauses turned into good',s.turned,s.went?`${s.went} times you opened the app with an intention`:'Every pause counted'],
+  ['Prayers on time',`${s.salah}<span class="mute" style="font-size:18px"> / 35</span>`,'Five a day for seven days'],
+  ["Qur'an pages",s.pages,`Target ${st.settings.quran*7} for the week`],
+  ['Average sleep',sn?(sl/sn).toFixed(1)+'<span class="mute" style="font-size:18px"> h</span>':'–',sn?`Logged on ${sn} days`:'Log sleep on the Today tab']
+ ].map(([l,v,n])=>`<div class="kpi"><p class="small mute" style="margin:0">${l}</p><p class="big" style="margin:.15em 0">${v}</p><p class="small mute" style="margin:0">${n}</p></div>`).join('');
+ const vals=days.map(d=>{const x=st.days[dkey(d)];return x?reclaimed(x):0}),mx=Math.max(30,...vals);
+ $('#bars').innerHTML=days.map((d,i)=>`<div class="bar"><span class="small">${d.toLocaleDateString(undefined,{weekday:'short'})}</span><i style="width:${(vals[i]/mx*100).toFixed(1)}%"></i><b>${vals[i]} min</b></div>`).join('');
+ const H=[['salah','Salah'],['quran',"Qur'an"],['move','Movement'],['sleep','Sleep']];
+ $('#dots').innerHTML=`<span></span>${days.map(d=>`<span class="small mute" style="text-align:center">${d.toLocaleDateString(undefined,{weekday:'narrow'})}</span>`).join('')}`+
+  H.map(([h,l])=>`<span>${l}</span>${days.map(d=>{const x=st.days[dkey(d)];const y=x&&met[h](x);const part=x&&!y&&(h==='salah'?Object.values(x.salah||{}).some(Boolean):(x[h]||0)>0);return `<span class="dot ${y?'y':part?'h':''}" title="${l} ${dkey(d)}: ${y?'kept':part?'partly':'not logged'}"></span>`}).join('')}`).join('');
+}
+
+/* partners */
+let lastPub='';
+async function publish(){
+ if(mode!=='db'||!me)return;
+ const ref=db.doc('board/'+me);
+ if(!st.settings.share){if(lastPub!=='off'){lastPub='off';queue(ref,null)}return}
+ const s=summary(),body={streaks:s.streaks,mins:s.mins,pages:s.pages,salah:s.salah,targets:{quran:st.settings.quran,move:st.settings.move,sleep:st.settings.sleep},day:today()};
+ const j=JSON.stringify(body);if(j===lastPub)return;lastPub=j;queue(ref,{...body,at:Date.now()});
+}
+async function renderBoard(){
+ const tb=$('#board');
+ if(mode!=='db'){tb.innerHTML=`<tr><td colspan="6" class="mute"></td></tr>`;return}
+ if(!board.length){tb.innerHTML=`<tr><td colspan="6" class="mute">Nobody is sharing yet. Switch sharing on, then share this page with a friend.</td></tr>`;return}
+ let names={};try{if(user&&user.profiles)names=await user.profiles(board.map(b=>b.id))}catch(e){}
+ const n=v=>Number.isFinite(+v)?String(+v):'0';
+ const sx=v=>n(v)+(+v===1?' day':' days');
+ tb.innerHTML=board.map(b=>{const d=b.d,s=d.streaks||{};const nm=(names[b.id]&&names[b.id].name)||'Someone';
+  return `<tr><td><b>${esc(nm)}</b>${b.id===me?' <span class="mute small">(you)</span>':''}</td><td>${sx(s.salah)}</td><td>${sx(s.quran)}</td><td>${sx(s.move)}</td><td>${sx(s.sleep)}</td><td><b>${n(d.mins)}</b></td></tr>`}).join('');
+}
+
+function renderSources(){
+ $('#srcs').innerHTML=R.map(r=>`<article>${r.ar?`<p class="ar" lang="ar" style="margin:0">${r.ar}</p>`:''}<p style="margin:.2em 0">${r.by}: "${r.en}"</p><p class="small mute" style="margin:0"><a href="${r.url}">${r.ref}</a>${r.kind==='q'?', Sahih International translation':''}</p></article>`).join('');
+}
+
+function renderAll(){renderHabits();renderPause();renderPlan();renderWeek();renderBoard();$('#share').checked=!!st.settings.share}
+
+/* routing */
+const VIEWS=['today','plan','week','partners','backup','sources'];
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view===v));document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',route);
+
+/* events */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const k=today();
+ if(b.dataset.salah){const d=day(k);d.salah={...(d.salah||{})};d.salah[b.dataset.salah]=!d.salah[b.dataset.salah];saveDay(k);renderAll();return}
+ if(b.dataset.inc){const d=day(k),h=b.dataset.inc,by=+b.dataset.by;d[h]=Math.max(0,Math.round(((d[h]||0)+by)*10)/10);if(h==='sleep')d[h]=Math.min(14,d[h]);saveDay(k);renderAll();return}
+ if(b.dataset.pick){P.pick=b.dataset.pick;P.start=Date.now();P.end=P.start+300000;P.count=0;P.stage='run';clearInterval(P.timer);P.timer=setInterval(tick,1000);renderPause();return}
+ if(b.dataset.tpl){const t=TPLS[+b.dataset.tpl];addGoal(t.t,t.s);return}
+ if(b.dataset.delStep){const g=st.goals[b.dataset.g];if(!g)return;const i=g.steps.findIndex(s=>s.id===b.dataset.delStep);const [rm]=g.steps.splice(i,1);saveGoal(b.dataset.g);undo=()=>{g.steps.splice(i,0,rm);saveGoal(b.dataset.g)};renderAll();showUndo('Step removed');return}
+ if(b.dataset.archive){const id=b.dataset.archive,g=st.goals[id];g.archived=true;saveGoal(id);undo=()=>{delete g.archived;saveGoal(id)};renderAll();showUndo('Goal removed');return}
+ if(b.dataset.quickdone){const [g,s]=b.dataset.quickdone.split('|');toggleStep(g,s,true);return}
+ const a=b.dataset.act;
+ if(a==='start'){const pool=PAUSE_POOL.filter(x=>!P.r||x!==P.r.id);P.r=RB[pool[Math.floor(Math.random()*pool.length)]];P.stage='reflect';renderPause();return}
+ if(a==='startstep'){P.r=RB.b6464;b.blur();P.pick='step';P.start=Date.now();P.end=P.start+300000;P.stage='run';clearInterval(P.timer);P.timer=setInterval(tick,1000);location.hash='today';renderPause();$('#pause').scrollIntoView({block:'start'});return}
+ if(a==='went'){logPause('went',0,{});P.stage='went';renderAll();return}
+ if(a==='cancel'||a==='reset'){clearInterval(P.timer);P.stage='idle';renderPause();return}
+ if(a==='finish'){finish();return}
+ if(a==='tap'){P.count++;renderPause();const t=document.querySelector('[data-act=tap]');if(t)t.focus();return}
+ if(a==='stepdone'){const n=nextStep();if(n)toggleStep(n.gid,n.s.id,true);return}
+ if(a==='undo'){if(undo){undo();undo=null;renderAll()}$('#toast').style.display='none';return}
+});
+function showUndo(m){const t=$('#toast');t.innerHTML=`${esc(m)} <button data-act="undo" style="margin-left:8px;min-height:36px;padding:4px 10px">Undo</button>`;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',6000)}
+document.addEventListener('change',e=>{
+ const c=e.target;
+ if(c.matches('.steps input[type=checkbox]')){toggleStep(c.dataset.g,c.dataset.s,c.checked);return}
+ if(c.id==='share'){st.settings.share=c.checked;saveSettings();toast(c.checked?'Your streaks are now visible to partners':'Sharing is off');return}
+ const map={'t-quran':'quran','t-move':'move','t-sleep':'sleep'};
+ if(map[c.id]){const v=+c.value;if(v>0){st.settings[map[c.id]]=v;saveSettings();renderAll()}}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();const f=e.target;
+ if(f.id==='goal-form'){const v=$('#goal-title').value.trim();if(v){addGoal(v,[]);$('#goal-title').value=''}return}
+ if(f.dataset.add){const id=f.dataset.add,inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;st.goals[id].steps.push({id:uid6(),t:v,done:false});saveGoal(id);renderAll();const again=document.getElementById('add-'+id);if(again){again.value='';again.focus()}}
+});
+
+route();renderSources();renderAll();
+$('#bk-copy').addEventListener('click',()=>{const t=$('#bk-text');t.value=JSON.stringify({app:'barakah-time',v:1,settings:st.settings,days:st.days,goals:st.goals});t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast('Backup copied. Paste it into Notes.'),()=>toast('Backup is in the box. Select it and copy.'))}else toast(ok?'Backup copied. Paste it into Notes.':'Backup is in the box. Select it and copy.')});
+$('#bk-restore').addEventListener('click',()=>{let b;try{b=JSON.parse($('#bk-text').value)}catch(e){toast("That doesn't look like a backup.");return}if(!b||b.app!=='barakah-time'){toast("That doesn't look like a backup.");return}st.settings=Object.assign({},st.settings,b.settings||{});st.days=b.days||{};st.goals=b.goals||{};saveLocal();renderAll();toast('Backup restored.')});
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+setInterval(()=>{if(P.stage==='idle')renderHabits()},60000);
+
+/* cloud: private per person, streaks shared only when switched on */
+(async()=>{
+ const c=window.claude;if(!c||!c.use)return;
+ let d=null,u=null;try{[d,u]=await Promise.all([c.use('db'),c.use('user')])}catch(e){}
+ if(!d||!u)return;let id=null;try{id=await u.id()}catch(e){}
+ if(!id)return;
+ db=d;user=u;me=id;meRef=db.doc('data/users/'+id+'/me');
+ const note=$('#savenote');note.textContent='Connecting to your saved tracker…';
+ const local=JSON.parse(JSON.stringify(st));let got={me:false,days:false,goals:false};
+ const timer=setTimeout(()=>{note.textContent="Your saved tracker can't be reached yet. Changes stay on this device for now."},10000);
+ const ready=()=>{if(got.me&&got.days&&got.goals&&mode!=='db'){clearTimeout(timer);mode='db';note.textContent='Saved to your Claude account, private to you.';
+   if(!Object.keys(st.days).length&&Object.keys(local.days).length){st.days=local.days;for(const k in st.days)queue(meRef.collection('days').doc(k),st.days[k])}
+   if(!Object.keys(st.goals).length&&Object.keys(local.goals).length){st.goals=local.goals;for(const k in st.goals)queue(meRef.collection('goals').doc(k),st.goals[k])}
+   renderAll();publish()}};
+ const err=e=>{clearTimeout(timer);note.textContent='Saving to your account is not available in this view. Changes stay on this device.'};
+ meRef.onSnapshot(s=>{if(s.metadata.fromCache&&!got.me)return;if(s.exists)st.settings={...st.settings,...s.data()};got.me=true;ready();if(mode==='db')renderAll()},err);
+ meRef.collection('days').onSnapshot(s=>{if(s.metadata.fromCache&&!got.days)return;const nd={};for(const x of s.docs)nd[x.id]=JSON.parse(JSON.stringify(x.data()));st.days=nd;got.days=true;ready();if(mode==='db')renderAll()},err);
+ meRef.collection('goals').onSnapshot(s=>{if(s.metadata.fromCache&&!got.goals)return;const ng={};for(const x of s.docs)ng[x.id]=JSON.parse(JSON.stringify(x.data()));st.goals=ng;got.goals=true;ready();if(mode==='db')renderAll()},err);
+ db.collection('board').onSnapshot(s=>{board=s.docs.filter(x=>x.exists).map(x=>({id:x.id,d:x.data()||{}}));renderBoard()},()=>{$('#partner-status').textContent="Partners can't be loaded in this view."});
+})();
+}
+</script>
+</body>
+</html>
